@@ -19,7 +19,7 @@ export async function generatePortfolioPDF() {
   const contentW = pageW - margin * 2;
 
   // ── colour palette (matches CV document) ───────────────────────────────────
-  const BLUE   = [26,  82, 118] as [number, number, number];   // section headings
+  const BLUE   = [20,  68,  30] as [number, number, number];   // section headings (brand forest green #14441E)
   const DARK   = [33,  33,  33] as [number, number, number];   // body text
   const GRAY   = [100, 100, 100] as [number, number, number];  // period / meta
 
