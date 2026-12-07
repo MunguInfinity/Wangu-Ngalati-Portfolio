@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { FileDown, Loader2, Mail, MapPin, Phone } from "lucide-react";
+import { FileDown, Loader2, Mail, MapPin, Phone, X, ZoomIn } from "lucide-react";
+import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Button } from "@/components/ui/button";
 import { generatePortfolioPDF } from "@/utils/generatePortfolioPDF";
 import { toast } from "sonner";
@@ -46,16 +47,48 @@ export default function ProfileSection() {
       <LeafSprig className="pointer-events-none absolute bottom-8 right-8 hidden w-40 -rotate-6 text-leaf/60 md:block" />
 
       <div className="relative grid animate-fade-up gap-8 px-6 py-10 md:grid-cols-[auto,1fr] md:items-center md:gap-12 md:p-14">
-        {/* Hexagon portrait */}
-        <div className="mx-auto w-44 md:mx-0 md:w-56">
-          <div className="hex-clip bg-leaf p-[3px]" style={{ aspectRatio: "1.1547" }}>
-            <img
-              src={ngalatiImg}
-              alt="Wangu Ngalati"
-              className="hex-clip h-full w-full object-cover"
-            />
-          </div>
-        </div>
+        {/* Hexagon portrait — click to view full size */}
+        <DialogPrimitive.Root>
+          <DialogPrimitive.Trigger
+            className="group relative mx-auto block w-44 cursor-zoom-in rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf focus-visible:ring-offset-4 focus-visible:ring-offset-primary md:mx-0 md:w-56"
+            aria-label="View photo of Wangu Ngalati"
+          >
+            <div className="hex-clip bg-leaf p-[3px]" style={{ aspectRatio: "1.1547" }}>
+              <img
+                src={ngalatiImg}
+                alt="Wangu Ngalati"
+                className="hex-clip h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <span className="absolute bottom-1 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-leaf text-primary opacity-0 shadow-md transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+              <ZoomIn size={16} aria-hidden="true" />
+            </span>
+          </DialogPrimitive.Trigger>
+
+          <DialogPrimitive.Portal>
+            <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-forest/85 backdrop-blur-sm data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
+            <DialogPrimitive.Content
+              aria-describedby={undefined}
+              className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 p-4 outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95"
+            >
+              <DialogPrimitive.Title className="sr-only">Photo of Wangu Ngalati</DialogPrimitive.Title>
+              {/* clicking the empty space around the photo closes it */}
+              <DialogPrimitive.Close className="absolute inset-0 cursor-zoom-out" aria-hidden="true" tabIndex={-1} />
+              <img
+                src={ngalatiImg}
+                alt="Wangu Ngalati"
+                className="relative max-h-[82vh] max-w-full rounded-2xl object-contain shadow-2xl ring-2 ring-leaf/70"
+              />
+              <p className="relative font-playfair text-lg text-primary-foreground">Wangu Ngalati</p>
+              <DialogPrimitive.Close
+                className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-primary-foreground/10 text-primary-foreground ring-1 ring-primary-foreground/25 transition hover:bg-leaf hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf"
+                aria-label="Close photo"
+              >
+                <X size={20} />
+              </DialogPrimitive.Close>
+            </DialogPrimitive.Content>
+          </DialogPrimitive.Portal>
+        </DialogPrimitive.Root>
 
         <div className="text-center md:text-left">
           <p className="eyebrow text-leaf">Portfolio</p>
