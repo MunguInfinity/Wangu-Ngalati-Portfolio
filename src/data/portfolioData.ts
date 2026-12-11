@@ -298,6 +298,12 @@ export const zelicoreProjects = [
 
 export const notableProjects = [
   {
+    name: "Wangu Mungu Technology (Founder)",
+    url: "https://wangumungu.com/",
+    desc: "Founder of Wangu Mungu Technology, a Zambian business connecting people with opportunities through real estate and vehicle marketplace communities, and introducing individuals and businesses to curated AI and software tools.",
+    tech: "",
+  },
+  {
     name: "Transcended Study Hub",
     url: "https://transcendedstudyhub.com/",
     desc: "Comprehensive learning platform for secondary school and university students. Structured lessons, expert tutors, and interactive content.",
